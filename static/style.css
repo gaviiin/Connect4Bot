@@ -1,0 +1,139 @@
+/* Plain, minimal styling. The board is 7 column buttons, each holding
+   6 cells; a cell is empty, red (you), or yellow (bot). */
+
+:root {
+  --cell: clamp(40px, 10vw, 64px);
+  --blue: #2264cc;
+  --red: #d8342a;
+  --yellow: #f0bd2d;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: system-ui, sans-serif;
+  background: #f5f5f7;
+  color: #1d1d1f;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 32px 16px 48px;
+}
+
+h1 { font-size: 1.6rem; margin-bottom: 20px; }
+
+/* ---------- board ---------- */
+
+#board {
+  display: flex;
+  background: var(--blue);
+  padding: calc(var(--cell) * 0.12);
+  border-radius: 12px;
+}
+
+.column {
+  border: none;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+}
+
+.column:hover:not(:disabled) { background: rgba(255, 255, 255, 0.12); border-radius: 8px; }
+.column:disabled { cursor: default; }
+.column:focus-visible { outline: 2px solid #fff; outline-offset: -2px; border-radius: 8px; }
+
+.cell {
+  width: var(--cell);
+  height: var(--cell);
+  padding: calc(var(--cell) * 0.08);
+}
+
+/* the disc inside each cell */
+.cell::before {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: #f5f5f7;
+}
+
+.cell.red::before    { background: var(--red); }
+.cell.yellow::before { background: var(--yellow); }
+
+.cell.drop::before {
+  animation: drop 0.35s ease-in;
+}
+
+@keyframes drop {
+  from { transform: translateY(calc(var(--fall) * var(--cell) * -1)); }
+  to   { transform: translateY(0); }
+}
+
+.cell.win::before {
+  box-shadow: inset 0 0 0 4px rgba(0, 0, 0, 0.4);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cell.drop::before { animation: none; }
+}
+
+/* ---------- status and ratings ---------- */
+
+#status {
+  margin: 16px 0 24px;
+  font-size: 1rem;
+  min-height: 1.4em;
+}
+
+#ratings {
+  display: flex;
+  gap: calc(var(--cell) * 0.16);
+}
+
+.bar {
+  width: calc(var(--cell) * 0.84);
+  height: 44px;
+  background: #e2e2e6;
+  border-radius: 4px;
+  position: relative;
+  overflow: hidden;
+}
+
+.bar .fill {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  background: #8f8f96;
+  transition: height 0.3s ease-out;
+}
+
+.bar.pick .fill { background: var(--blue); }
+
+.ratings-label {
+  margin-top: 8px;
+  font-size: 0.8rem;
+  color: #6e6e73;
+}
+
+/* ---------- controls ---------- */
+
+.controls {
+  display: flex;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.controls button {
+  font: inherit;
+  font-size: 0.9rem;
+  padding: 9px 18px;
+  border: 1px solid #c7c7cc;
+  border-radius: 8px;
+  background: #fff;
+  cursor: pointer;
+}
+
+.controls button:hover { background: #ececf0; }
