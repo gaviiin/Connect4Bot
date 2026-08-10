@@ -59,6 +59,7 @@ function newGame(humanFirst) {
   state.over = false;
   for (const row of cells) for (const cell of row) cell.className = "cell";
   showRatings(null, null);
+  refreshColumns();
   if (humanFirst) {
     setStatus("Your move.");
   } else {
@@ -113,6 +114,10 @@ async function askTheBot(humanColumn) {
     }
     setStatus({ human_won: "You win!", bot_won: "Bot wins.", draw: "Draw." }[reply.status]);
   }
+  refreshColumns();
+}
+
+function refreshColumns() {
   for (const [col, column] of columns.entries()) {
     column.disabled = state.over || state.board[0][col] !== 0;
   }
